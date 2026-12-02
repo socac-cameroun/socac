@@ -1053,7 +1053,45 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 .socac-social-link:hover{transform:translateY(-2px);background:rgba(255,255,255,.18);}
 @media (max-width:700px){.socac-footer-copy{font-size:17px;}.socac-footer-contact-row{font-size:14px;gap:8px;}.socac-footer-contact::after{display:none;}.socac-footer-contact{width:100%;justify-content:center;}}
 </style>
-<meta content="Catalogue SOCAC : produits agricoles, aliments, volailles, poissons, porcs, arboriculture et commande directe via WhatsApp à Yaoundé." name="description"/></head>
+<meta content="Catalogue SOCAC : produits agricoles, aliments, volailles, poissons, porcs, arboriculture et commande directe via WhatsApp à Yaoundé." name="description"/>
+<style id="socac-status-css">
+.status-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px;line-height:1.4}
+.status-active{background:#2e7d32;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.status-project{background:#F08A1E;color:#fff}
+.activity-card.is-project{opacity:.7;border-style:dashed!important;filter:saturate(.6)}
+.activity-card.is-project:hover{opacity:.95;filter:none}
+.activity-card.is-active{box-shadow:0 0 0 3px rgba(196,163,90,.35)}
+.activities-subhead{grid-column:1/-1;margin:10px 0 0;font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--accent-gold);text-align:left;border-bottom:1px solid rgba(196,163,90,.4);padding-bottom:8px}
+.product-item.is-project{opacity:.55}
+.product-item .soon-tag{display:block;font-size:.68rem;color:#c66a00;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.product-item.is-active{border-color:#2e7d32!important;font-weight:600}
+.division-link .soon-tag{display:block;font-size:.68rem;color:#F08A1E;font-weight:700;text-transform:uppercase;margin-top:6px}
+.project-banner{max-width:1100px;margin:40px auto 0;padding:22px 28px;border-radius:14px;background:#fff7ec;border:2px dashed #F08A1E;display:flex;gap:18px;align-items:flex-start;color:#4a3410}
+.project-banner .pb-icon{font-size:2rem;line-height:1}
+.project-banner h3{margin:0 0 6px;color:#b35f00;font-size:1.25rem}
+.project-banner p{margin:0;line-height:1.6}
+.project-banner a{color:#2D5A27;font-weight:700}
+.sales-focus{padding:70px 0 60px;background:var(--cream,#FAF8F5)}
+.sales-focus .sf-head{text-align:center;max-width:780px;margin:0 auto 36px;padding:0 20px}
+.sales-focus .sf-kicker{display:inline-block;background:#2e7d32;color:#fff;border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.sales-focus h2{font-family:'Playfair Display',serif;color:var(--primary-green,#2D5A27);font-size:2.2rem;margin:0 0 12px}
+.sales-focus .sf-head p{color:#555;font-size:1.05rem;margin:0}
+.sf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;max-width:1200px;margin:0 auto;padding:0 20px}
+.sf-card{background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 8px 28px rgba(45,90,39,.10);border-top:5px solid var(--accent-gold,#C4A35A);display:flex;flex-direction:column}
+.sf-card .sf-icon{font-size:2.6rem;margin-bottom:10px}
+.sf-card h3{font-family:'Playfair Display',serif;color:var(--primary-green,#2D5A27);font-size:1.3rem;margin:0 0 8px}
+.sf-card p{color:#555;font-size:.95rem;line-height:1.6;margin:0 0 18px;flex:1}
+.sf-card .sf-btn{display:inline-block;text-align:center;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px}
+.sf-card .sf-btn:hover{background:#1da851}
+.sf-also{max-width:1160px;margin:26px auto 0;padding:16px 22px;border-radius:12px;background:#eef5ec;color:#2D5A27;text-align:center;font-size:1rem}
+.sf-also a{color:#2D5A27;font-weight:700}
+.product-badge.badge-project{background:#F08A1E;color:#fff}
+.btn-order.btn-soon{background:#ddd!important;color:#777!important;cursor:not-allowed}
+.category-tab .tab-soon{font-size:.65rem;font-weight:700;color:#F08A1E;text-transform:uppercase;margin-left:4px}
+@media(min-width:1101px){.activities-grid{grid-template-columns:repeat(4,1fr)!important}.activities-grid .activity-card{padding:28px 20px}}
+@media(max-width:700px){.sales-focus h2{font-size:1.7rem}.project-banner{margin:30px 16px 0}}
+</style>
+</head>
 <body>
 <nav class="navbar">
 <div class="nav-container">
@@ -1118,7 +1156,7 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 </div>
 </section>
 <section class="section">
-<div class="container"><div class="note-box"><p>Les prix affichés sont fournis à titre indicatif et peuvent évoluer selon la disponibilité, la saison, le volume commandé ou les conditions du marché.</p></div><div class="premium-grid"><div class="premium-card"><h3>Comment commander ?</h3><p>Parcourez les produits, choisissez votre catégorie, ajoutez vos articles, puis envoyez votre demande via WhatsApp pour confirmation rapide.</p></div><div class="premium-card"><h3>Pour qui ?</h3><p>Le catalogue SOCAC est conçu pour les ménages, commerçants, revendeurs, restaurants, distributeurs et partenaires professionnels.</p></div><div class="premium-card"><h3>Partenariat &amp; gros volumes</h3><p>Pour les achats en gros, la distribution ou les besoins récurrents, contactez-nous directement afin d’obtenir une prise en charge personnalisée.</p></div></div><div class="cta-panel"><h3>Un catalogue pensé pour vendre vite et bien</h3><p>Notre objectif est de rendre la consultation simple tout en facilitant le passage à l’action : prix visibles, catégories claires, disponibilité à confirmer et commande rapide via WhatsApp.</p><ul class="check-list"><li>Prix lisibles</li><li>Catégories claires</li><li>Demande de disponibilité rapide</li><li>Commande et suivi via WhatsApp</li></ul></div>
+<div class="container"><div class="note-box"><p><strong>En vente aujourd’hui :</strong> porcs reproducteurs, verrats, porcs pour charcuterie, poulets de chair, aliments Nourix (volailles, porcs, lapins, poissons, tous stades), papayes et citrons. Les produits marqués « En projet » ne sont pas encore disponibles. Les prix affichés sont indicatifs et peuvent évoluer selon la disponibilité, la saison et le volume commandé.</p></div><div class="premium-grid"><div class="premium-card"><h3>Comment commander ?</h3><p>Parcourez les produits, choisissez votre catégorie, ajoutez vos articles, puis envoyez votre demande via WhatsApp pour confirmation rapide.</p></div><div class="premium-card"><h3>Pour qui ?</h3><p>Le catalogue SOCAC est conçu pour les ménages, commerçants, revendeurs, restaurants, distributeurs et partenaires professionnels.</p></div><div class="premium-card"><h3>Partenariat &amp; gros volumes</h3><p>Pour les achats en gros, la distribution ou les besoins récurrents, contactez-nous directement afin d’obtenir une prise en charge personnalisée.</p></div></div><div class="cta-panel"><h3>Un catalogue pensé pour vendre vite et bien</h3><p>Notre objectif est de rendre la consultation simple tout en facilitant le passage à l’action : prix visibles, catégories claires, disponibilité à confirmer et commande rapide via WhatsApp.</p><ul class="check-list"><li>Prix lisibles</li><li>Catégories claires</li><li>Demande de disponibilité rapide</li><li>Commande et suivi via WhatsApp</li></ul></div>
 <div class="info-banner">
 <div class="info-banner-icon">💡</div>
 <div class="info-banner-text">
@@ -1130,24 +1168,24 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 <button class="category-tab active" data-category="all">
 <span class="tab-icon">📦</span> Tous
                 </button>
-<button class="category-tab" data-category="Arboriculture">
-<span class="tab-icon">🌳</span> Arboriculture
+<button class="category-tab" data-category="Ferme Porcine">
+<span class="tab-icon">🐷</span> Ferme Porcine
                 </button>
 <button class="category-tab" data-category="Ferme Avicole">
 <span class="tab-icon">🐔</span> Ferme Avicole
                 </button>
-<button class="category-tab" data-category="Ferme Piscicole">
-<span class="tab-icon">🐟</span> Ferme Piscicole
-                </button>
-<button class="category-tab" data-category="Ferme Porcine">
-<span class="tab-icon">🐷</span> Ferme Porcine
-                </button>
 <button class="category-tab" data-category="Provenderie">
 <span class="tab-icon">🌾</span> Provenderie
                 </button>
+<button class="category-tab" data-category="Arboriculture">
+<span class="tab-icon">🌳</span> Arboriculture
+                </button>
+<button class="category-tab" data-category="Ferme Piscicole">
+<span class="tab-icon">🐟</span> Ferme Piscicole
+                <span class="tab-soon">· En projet</span></button>
 <button class="category-tab" data-category="Sante Alimentation">
 <span class="tab-icon">🏥</span> Santé &amp; Alimentation
-                </button>
+                <span class="tab-soon">· En projet</span></button>
 </div>
 <div class="loading-state" id="loadingState">
 <div class="loading-spinner"></div>
@@ -1243,8 +1281,33 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
         const WHATSAPP_NUMBER = '237672142796';
         
         
-        const FALLBACK_PRODUCTS = [{"id":"1","category":"Arboriculture","nom":"Avocats Frais","description":"Avocats frais, variété Hass","prix":500,"unite":"pièce","disponible":true,"image":""},{"id":"2","category":"Arboriculture","nom":"Citrons Frais","description":"Citrons frais, acides et parfumés","prix":50,"unite":"pièce","disponible":true,"image":""},{"id":"3","category":"Arboriculture","nom":"Corossols Frais","description":"Corossols frais, chair blanche sucrée","prix":1500,"unite":"pièce","disponible":true,"image":""},{"id":"4","category":"Arboriculture","nom":"Goyaves Fraîches","description":"Goyaves fraîches, fruit rose sucré","prix":200,"unite":"pièce","disponible":true,"image":""},{"id":"5","category":"Arboriculture","nom":"Huile de Palme Rouge","description":"Huile de palme rouge artisanale","prix":1500,"unite":"litre","disponible":true,"image":""},{"id":"6","category":"Arboriculture","nom":"Mangues Fraîches","description":"Mangues fraîches de saison","prix":300,"unite":"pièce","disponible":true,"image":""},{"id":"7","category":"Arboriculture","nom":"Noix de Coco","description":"Noix de coco fraîches","prix":500,"unite":"pièce","disponible":true,"image":""},{"id":"8","category":"Arboriculture","nom":"Oranges Fraîches","description":"Oranges fraîches et juteuses","prix":100,"unite":"pièce","disponible":true,"image":""},{"id":"9","category":"Arboriculture","nom":"Panier Fruits Mixte 10kg","description":"Assortiment de fruits de saison (10 kg)","prix":9000,"unite":"panier","disponible":true,"image":""},{"id":"10","category":"Arboriculture","nom":"Panier Fruits Mixte 5kg","description":"Assortiment de fruits de saison (5 kg)","prix":5000,"unite":"panier","disponible":true,"image":""},{"id":"11","category":"Arboriculture","nom":"Papayes Fraîches","description":"Papayes fraîches, sucrées et mûres","prix":500,"unite":"pièce","disponible":true,"image":""},{"id":"12","category":"Arboriculture","nom":"Plant Avocatier Greffé","description":"Avocatier greffé, variété Hass","prix":3500,"unite":"plant","disponible":true,"image":""},{"id":"13","category":"Arboriculture","nom":"Plant Citronnier","description":"Citronnier greffé","prix":3500,"unite":"plant","disponible":true,"image":""},{"id":"14","category":"Arboriculture","nom":"Plant Corossolier","description":"Corossolier greffé","prix":3000,"unite":"plant","disponible":true,"image":""},{"id":"15","category":"Arboriculture","nom":"Plant Goyavier","description":"Goyavier greffé, fruit rose","prix":2500,"unite":"plant","disponible":true,"image":""},{"id":"16","category":"Arboriculture","nom":"Plant Manguier Greffé","description":"Manguier greffé, variété Kent","prix":3000,"unite":"plant","disponible":true,"image":""},{"id":"17","category":"Arboriculture","nom":"Plant Oranger","description":"Oranger greffé, variété Valencia","prix":4000,"unite":"plant","disponible":true,"image":""},{"id":"18","category":"Arboriculture","nom":"Plant Palmier à Huile","description":"Plant de palmier à huile sélectionné","prix":2500,"unite":"plant","disponible":true,"image":""},{"id":"19","category":"Arboriculture","nom":"Plant Papayer IPB9","description":"Papayer IPB9, plant de qualité","prix":1500,"unite":"plant","disponible":true,"image":""},{"id":"20","category":"Arboriculture","nom":"Plant Prunier (Safoutier)","description":"Safoutier (prunier africain)","prix":2000,"unite":"plant","disponible":true,"image":""},{"id":"21","category":"Arboriculture","nom":"Prunes (Safou)","description":"Prunes africaines (safou) fraîches","prix":100,"unite":"pièce","disponible":true,"image":""},{"id":"22","category":"Ferme Avicole","nom":"Coq Reproducteur","description":"Coq reproducteur de qualité","prix":15000,"unite":"pièce","disponible":true,"image":""},{"id":"23","category":"Ferme Avicole","nom":"Fiente de Poule","description":"Fiente de poule pour compost","prix":3000,"unite":"sac 50kg","disponible":true,"image":""},{"id":"24","category":"Ferme Avicole","nom":"Pintade Adulte","description":"Pintade adulte pour consommation","prix":6000,"unite":"pièce","disponible":true,"image":""},{"id":"25","category":"Ferme Avicole","nom":"Poule Pondeuse Réformée","description":"Poule pondeuse en fin de cycle","prix":3500,"unite":"pièce","disponible":true,"image":""},{"id":"26","category":"Ferme Avicole","nom":"Poulet de Chair Abattu","description":"Poulet de chair abattu et vidé","prix":5000,"unite":"pièce","disponible":true,"image":""},{"id":"27","category":"Ferme Avicole","nom":"Poulet de Chair Vif 2kg","description":"Poulet de chair vivant, environ 2 kg","prix":4500,"unite":"pièce","disponible":true,"image":""},{"id":"28","category":"Ferme Avicole","nom":"Poulette Prête à Pondre","description":"Poulette de 18 semaines, prête à pondre","prix":5500,"unite":"pièce","disponible":true,"image":""},{"id":"29","category":"Ferme Avicole","nom":"Poussin Chair 1 jour","description":"Poussin de chair d'un jour, vacciné","prix":500,"unite":"pièce","disponible":true,"image":""},{"id":"30","category":"Ferme Avicole","nom":"Poussin Pondeuse 1 jour","description":"Poussin pondeuse d'un jour, vacciné","prix":600,"unite":"pièce","disponible":true,"image":""},{"id":"31","category":"Ferme Avicole","nom":"Œufs de Table","description":"Œufs frais de consommation","prix":2500,"unite":"plateau 30","disponible":true,"image":""},{"id":"32","category":"Ferme Avicole","nom":"Œufs Fécondés Chair","description":"Œufs fécondés pour incubation (chair)","prix":150,"unite":"pièce","disponible":true,"image":""},{"id":"33","category":"Ferme Avicole","nom":"Œufs Fécondés Pondeuse","description":"Œufs fécondés pour incubation (pondeuse)","prix":200,"unite":"pièce","disponible":true,"image":""},{"id":"34","category":"Ferme Piscicole","nom":"Alevins Silure","description":"Alevins de silure (poisson-chat)","prix":75,"unite":"pièce","disponible":true,"image":""},{"id":"35","category":"Ferme Piscicole","nom":"Alevins Tilapia","description":"Alevins de tilapia, 2-3 cm","prix":50,"unite":"pièce","disponible":true,"image":""},{"id":"36","category":"Ferme Piscicole","nom":"Carpe 500g","description":"Carpe de table, environ 500 g","prix":2000,"unite":"pièce","disponible":true,"image":""},{"id":"37","category":"Ferme Piscicole","nom":"Filet de Tilapia","description":"Filet de tilapia frais, sans arêtes","prix":4500,"unite":"kg","disponible":true,"image":""},{"id":"38","category":"Ferme Piscicole","nom":"Géniteurs Silure","description":"Géniteurs silure pour reproduction","prix":8000,"unite":"pièce","disponible":true,"image":""},{"id":"39","category":"Ferme Piscicole","nom":"Géniteurs Tilapia","description":"Géniteurs tilapia pour reproduction","prix":5000,"unite":"pièce","disponible":true,"image":""},{"id":"40","category":"Ferme Piscicole","nom":"Poisson Fumé Silure","description":"Silure fumé artisanalement","prix":5000,"unite":"pièce","disponible":true,"image":""},{"id":"41","category":"Ferme Piscicole","nom":"Poisson Fumé Tilapia","description":"Tilapia fumé artisanalement","prix":2500,"unite":"pièce","disponible":true,"image":""},{"id":"42","category":"Ferme Piscicole","nom":"Silure 1kg","description":"Silure de table, environ 1 kg","prix":3500,"unite":"pièce","disponible":true,"image":""},{"id":"43","category":"Ferme Piscicole","nom":"Silure 2kg","description":"Silure de table, environ 2 kg","prix":6500,"unite":"pièce","disponible":true,"image":""},{"id":"44","category":"Ferme Piscicole","nom":"Tilapia 300g","description":"Tilapia de table, environ 300 g","prix":1200,"unite":"pièce","disponible":true,"image":""},{"id":"45","category":"Ferme Piscicole","nom":"Tilapia 500g","description":"Tilapia de table, environ 500 g","prix":1800,"unite":"pièce","disponible":true,"image":""},{"id":"54","category":"Provenderie","nom":"Nourix Chair Croissance","description":"Pour poulets de 22 à 42 jours","prix":14500,"unite":"sac 50kg","disponible":true,"image":"https://lh3.googleusercontent.com/d/1o9WqWZiNApz85dyOYnyDqo5TxXXjTK2D"},{"id":"55","category":"Provenderie","nom":"Nourix Chair Démarrage","description":"Pour poussins de 0 à 21 jours, riche en protéines","prix":15000,"unite":"sac 50kg","disponible":true,"image":"https://lh3.googleusercontent.com/d/1zgFsM6vf_SSfh4UOq7dfTWGGIqd_jx26"},{"id":"56","category":"Provenderie","nom":"Nourix Chair Finition","description":"Pour poulets de 43 jours à l'abattage","prix":14000,"unite":"sac 50kg","disponible":true,"image":"https://lh3.googleusercontent.com/d/1H3PD-C25MM_ZDXy4ikVQf1H1493D3OP1"},{"id":"57","category":"Provenderie","nom":"Nourix Poisson Chat","description":"Pour silures et poissons-chats","prix":17000,"unite":"sac 25kg","disponible":true,"image":""},{"id":"58","category":"Provenderie","nom":"Nourix Pondeuse Croissance","description":"Pour poulettes de 9 à 18 semaines","prix":14500,"unite":"sac 50kg","disponible":true,"image":""},{"id":"59","category":"Provenderie","nom":"Nourix Pondeuse Démarrage","description":"Pour poulettes de 0 à 8 semaines","prix":15500,"unite":"sac 50kg","disponible":true,"image":""},{"id":"60","category":"Provenderie","nom":"Nourix Pondeuse Production","description":"Pour poules pondeuses en production","prix":13500,"unite":"sac 50kg","disponible":true,"image":"https://lh3.googleusercontent.com/d/17SIWbO-1zo_7FIbjzlXFcI1os6QHTHA3"},{"id":"61","category":"Provenderie","nom":"Nourix Porcin Croissance","description":"Pour porcs de 25 à 60 kg","prix":15000,"unite":"sac 50kg","disponible":true,"image":""},{"id":"62","category":"Provenderie","nom":"Nourix Porcin Démarrage","description":"Pour porcelets de 0 à 25 kg","prix":16000,"unite":"sac 50kg","disponible":true,"image":""},{"id":"63","category":"Provenderie","nom":"Nourix Porcin Finition","description":"Pour porcs de 60 kg à l'abattage","prix":14000,"unite":"sac 50kg","disponible":true,"image":""},{"id":"64","category":"Provenderie","nom":"Nourix Tilapia Alevins","description":"Pour alevins de tilapia, granulés fins","prix":18000,"unite":"sac 25kg","disponible":true,"image":""},{"id":"65","category":"Provenderie","nom":"Nourix Tilapia Croissance","description":"Pour tilapias en croissance","prix":16000,"unite":"sac 25kg","disponible":true,"image":""}];
-let allProducts = [];
+        const FALLBACK_PRODUCTS = [{"id": "p1", "category": "Ferme Porcine", "nom": "Porcs Reproducteurs (Truies / Cochettes)", "description": "Truies et cochettes sélectionnées pour la reproduction, avec suivi sanitaire", "prix": 0, "unite": "tête", "disponible": true, "image": ""},{"id": "p2", "category": "Ferme Porcine", "nom": "Verrat Reproducteur", "description": "Verrat sélectionné pour la saillie et l'amélioration des lignées", "prix": 0, "unite": "tête", "disponible": true, "image": ""},{"id": "p3", "category": "Ferme Porcine", "nom": "Porc pour Charcuterie", "description": "Porc charcutier prêt pour la boucherie et la transformation, environ 100–120 kg", "prix": 0, "unite": "tête", "disponible": true, "image": ""},{"id": "f1", "category": "Provenderie", "nom": "Nourix Lapin", "description": "Aliment complet pour lapins, tous stades de croissance", "prix": 0, "unite": "sac", "disponible": true, "image": ""},{"id":"1","category":"Arboriculture","nom":"Avocats Frais","description":"Avocats frais, variété Hass","prix":500,"unite":"pièce","disponible":true,"image":""},{"id":"2","category":"Arboriculture","nom":"Citrons Frais","description":"Citrons frais, acides et parfumés","prix":50,"unite":"pièce","disponible":true,"image":""},{"id":"3","category":"Arboriculture","nom":"Corossols Frais","description":"Corossols frais, chair blanche sucrée","prix":1500,"unite":"pièce","disponible":true,"image":""},{"id":"4","category":"Arboriculture","nom":"Goyaves Fraîches","description":"Goyaves fraîches, fruit rose sucré","prix":200,"unite":"pièce","disponible":true,"image":""},{"id":"5","category":"Arboriculture","nom":"Huile de Palme Rouge","description":"Huile de palme rouge artisanale","prix":1500,"unite":"litre","disponible":true,"image":""},{"id":"6","category":"Arboriculture","nom":"Mangues Fraîches","description":"Mangues fraîches de saison","prix":300,"unite":"pièce","disponible":true,"image":""},{"id":"7","category":"Arboriculture","nom":"Noix de Coco","description":"Noix de coco fraîches","prix":500,"unite":"pièce","disponible":true,"image":""},{"id":"8","category":"Arboriculture","nom":"Oranges Fraîches","description":"Oranges fraîches et juteuses","prix":100,"unite":"pièce","disponible":true,"image":""},{"id":"9","category":"Arboriculture","nom":"Panier Fruits Mixte 10kg","description":"Assortiment de fruits de saison (10 kg)","prix":9000,"unite":"panier","disponible":true,"image":""},{"id":"10","category":"Arboriculture","nom":"Panier Fruits Mixte 5kg","description":"Assortiment de fruits de saison (5 kg)","prix":5000,"unite":"panier","disponible":true,"image":""},{"id":"11","category":"Arboriculture","nom":"Papayes Fraîches","description":"Papayes fraîches, sucrées et mûres","prix":500,"unite":"pièce","disponible":true,"image":""},{"id":"12","category":"Arboriculture","nom":"Plant Avocatier Greffé","description":"Avocatier greffé, variété Hass","prix":3500,"unite":"plant","disponible":true,"image":""},{"id":"13","category":"Arboriculture","nom":"Plant Citronnier","description":"Citronnier greffé","prix":3500,"unite":"plant","disponible":true,"image":""},{"id":"14","category":"Arboriculture","nom":"Plant Corossolier","description":"Corossolier greffé","prix":3000,"unite":"plant","disponible":true,"image":""},{"id":"15","category":"Arboriculture","nom":"Plant Goyavier","description":"Goyavier greffé, fruit rose","prix":2500,"unite":"plant","disponible":true,"image":""},{"id":"16","category":"Arboriculture","nom":"Plant Manguier Greffé","description":"Manguier greffé, variété Kent","prix":3000,"unite":"plant","disponible":true,"image":""},{"id":"17","category":"Arboriculture","nom":"Plant Oranger","description":"Oranger greffé, variété Valencia","prix":4000,"unite":"plant","disponible":true,"image":""},{"id":"18","category":"Arboriculture","nom":"Plant Palmier à Huile","description":"Plant de palmier à huile sélectionné","prix":2500,"unite":"plant","disponible":true,"image":""},{"id":"19","category":"Arboriculture","nom":"Plant Papayer IPB9","description":"Papayer IPB9, plant de qualité","prix":1500,"unite":"plant","disponible":true,"image":""},{"id":"20","category":"Arboriculture","nom":"Plant Prunier (Safoutier)","description":"Safoutier (prunier africain)","prix":2000,"unite":"plant","disponible":true,"image":""},{"id":"21","category":"Arboriculture","nom":"Prunes (Safou)","description":"Prunes africaines (safou) fraîches","prix":100,"unite":"pièce","disponible":true,"image":""},{"id":"22","category":"Ferme Avicole","nom":"Coq Reproducteur","description":"Coq reproducteur de qualité","prix":15000,"unite":"pièce","disponible":true,"image":""},{"id":"23","category":"Ferme Avicole","nom":"Fiente de Poule","description":"Fiente de poule pour compost","prix":3000,"unite":"sac 50kg","disponible":true,"image":""},{"id":"24","category":"Ferme Avicole","nom":"Pintade Adulte","description":"Pintade adulte pour consommation","prix":6000,"unite":"pièce","disponible":true,"image":""},{"id":"25","category":"Ferme Avicole","nom":"Poule Pondeuse Réformée","description":"Poule pondeuse en fin de cycle","prix":3500,"unite":"pièce","disponible":true,"image":""},{"id":"26","category":"Ferme Avicole","nom":"Poulet de Chair Abattu","description":"Poulet de chair abattu et vidé","prix":5000,"unite":"pièce","disponible":true,"image":""},{"id":"27","category":"Ferme Avicole","nom":"Poulet de Chair Vif 2kg","description":"Poulet de chair vivant, environ 2 kg","prix":4500,"unite":"pièce","disponible":true,"image":""},{"id":"28","category":"Ferme Avicole","nom":"Poulette Prête à Pondre","description":"Poulette de 18 semaines, prête à pondre","prix":5500,"unite":"pièce","disponible":true,"image":""},{"id":"29","category":"Ferme Avicole","nom":"Poussin Chair 1 jour","description":"Poussin de chair d'un jour, vacciné","prix":500,"unite":"pièce","disponible":true,"image":""},{"id":"30","category":"Ferme Avicole","nom":"Poussin Pondeuse 1 jour","description":"Poussin pondeuse d'un jour, vacciné","prix":600,"unite":"pièce","disponible":true,"image":""},{"id":"31","category":"Ferme Avicole","nom":"Œufs de Table","description":"Œufs frais de consommation","prix":2500,"unite":"plateau 30","disponible":true,"image":""},{"id":"32","category":"Ferme Avicole","nom":"Œufs Fécondés Chair","description":"Œufs fécondés pour incubation (chair)","prix":150,"unite":"pièce","disponible":true,"image":""},{"id":"33","category":"Ferme Avicole","nom":"Œufs Fécondés Pondeuse","description":"Œufs fécondés pour incubation (pondeuse)","prix":200,"unite":"pièce","disponible":true,"image":""},{"id":"34","category":"Ferme Piscicole","nom":"Alevins Silure","description":"Alevins de silure (poisson-chat)","prix":75,"unite":"pièce","disponible":true,"image":""},{"id":"35","category":"Ferme Piscicole","nom":"Alevins Tilapia","description":"Alevins de tilapia, 2-3 cm","prix":50,"unite":"pièce","disponible":true,"image":""},{"id":"36","category":"Ferme Piscicole","nom":"Carpe 500g","description":"Carpe de table, environ 500 g","prix":2000,"unite":"pièce","disponible":true,"image":""},{"id":"37","category":"Ferme Piscicole","nom":"Filet de Tilapia","description":"Filet de tilapia frais, sans arêtes","prix":4500,"unite":"kg","disponible":true,"image":""},{"id":"38","category":"Ferme Piscicole","nom":"Géniteurs Silure","description":"Géniteurs silure pour reproduction","prix":8000,"unite":"pièce","disponible":true,"image":""},{"id":"39","category":"Ferme Piscicole","nom":"Géniteurs Tilapia","description":"Géniteurs tilapia pour reproduction","prix":5000,"unite":"pièce","disponible":true,"image":""},{"id":"40","category":"Ferme Piscicole","nom":"Poisson Fumé Silure","description":"Silure fumé artisanalement","prix":5000,"unite":"pièce","disponible":true,"image":""},{"id":"41","category":"Ferme Piscicole","nom":"Poisson Fumé Tilapia","description":"Tilapia fumé artisanalement","prix":2500,"unite":"pièce","disponible":true,"image":""},{"id":"42","category":"Ferme Piscicole","nom":"Silure 1kg","description":"Silure de table, environ 1 kg","prix":3500,"unite":"pièce","disponible":true,"image":""},{"id":"43","category":"Ferme Piscicole","nom":"Silure 2kg","description":"Silure de table, environ 2 kg","prix":6500,"unite":"pièce","disponible":true,"image":""},{"id":"44","category":"Ferme Piscicole","nom":"Tilapia 300g","description":"Tilapia de table, environ 300 g","prix":1200,"unite":"pièce","disponible":true,"image":""},{"id":"45","category":"Ferme Piscicole","nom":"Tilapia 500g","description":"Tilapia de table, environ 500 g","prix":1800,"unite":"pièce","disponible":true,"image":""},{"id":"54","category":"Provenderie","nom":"Nourix Chair Croissance","description":"Pour poulets de 22 à 42 jours","prix":14500,"unite":"sac 50kg","disponible":true,"image":"https://lh3.googleusercontent.com/d/1o9WqWZiNApz85dyOYnyDqo5TxXXjTK2D"},{"id":"55","category":"Provenderie","nom":"Nourix Chair Démarrage","description":"Pour poussins de 0 à 21 jours, riche en protéines","prix":15000,"unite":"sac 50kg","disponible":true,"image":"https://lh3.googleusercontent.com/d/1zgFsM6vf_SSfh4UOq7dfTWGGIqd_jx26"},{"id":"56","category":"Provenderie","nom":"Nourix Chair Finition","description":"Pour poulets de 43 jours à l'abattage","prix":14000,"unite":"sac 50kg","disponible":true,"image":"https://lh3.googleusercontent.com/d/1H3PD-C25MM_ZDXy4ikVQf1H1493D3OP1"},{"id":"57","category":"Provenderie","nom":"Nourix Poisson Chat","description":"Pour silures et poissons-chats","prix":17000,"unite":"sac 25kg","disponible":true,"image":""},{"id":"58","category":"Provenderie","nom":"Nourix Pondeuse Croissance","description":"Pour poulettes de 9 à 18 semaines","prix":14500,"unite":"sac 50kg","disponible":true,"image":""},{"id":"59","category":"Provenderie","nom":"Nourix Pondeuse Démarrage","description":"Pour poulettes de 0 à 8 semaines","prix":15500,"unite":"sac 50kg","disponible":true,"image":""},{"id":"60","category":"Provenderie","nom":"Nourix Pondeuse Production","description":"Pour poules pondeuses en production","prix":13500,"unite":"sac 50kg","disponible":true,"image":"https://lh3.googleusercontent.com/d/17SIWbO-1zo_7FIbjzlXFcI1os6QHTHA3"},{"id":"61","category":"Provenderie","nom":"Nourix Porcin Croissance","description":"Pour porcs de 25 à 60 kg","prix":15000,"unite":"sac 50kg","disponible":true,"image":""},{"id":"62","category":"Provenderie","nom":"Nourix Porcin Démarrage","description":"Pour porcelets de 0 à 25 kg","prix":16000,"unite":"sac 50kg","disponible":true,"image":""},{"id":"63","category":"Provenderie","nom":"Nourix Porcin Finition","description":"Pour porcs de 60 kg à l'abattage","prix":14000,"unite":"sac 50kg","disponible":true,"image":""},{"id":"64","category":"Provenderie","nom":"Nourix Tilapia Alevins","description":"Pour alevins de tilapia, granulés fins","prix":18000,"unite":"sac 25kg","disponible":true,"image":""},{"id":"65","category":"Provenderie","nom":"Nourix Tilapia Croissance","description":"Pour tilapias en croissance","prix":16000,"unite":"sac 25kg","disponible":true,"image":""}];
+
+        // ── Statut commercial SOCAC : actif vs en projet ─────────────────────
+        const PIG_PRODUCTS = [{"id": "p1", "category": "Ferme Porcine", "nom": "Porcs Reproducteurs (Truies / Cochettes)", "description": "Truies et cochettes sélectionnées pour la reproduction, avec suivi sanitaire", "prix": 0, "unite": "tête", "disponible": true, "image": ""}, {"id": "p2", "category": "Ferme Porcine", "nom": "Verrat Reproducteur", "description": "Verrat sélectionné pour la saillie et l'amélioration des lignées", "prix": 0, "unite": "tête", "disponible": true, "image": ""}, {"id": "p3", "category": "Ferme Porcine", "nom": "Porc pour Charcuterie", "description": "Porc charcutier prêt pour la boucherie et la transformation, environ 100–120 kg", "prix": 0, "unite": "tête", "disponible": true, "image": ""}, {"id": "f1", "category": "Provenderie", "nom": "Nourix Lapin", "description": "Aliment complet pour lapins, tous stades de croissance", "prix": 0, "unite": "sac", "disponible": true, "image": ""}];
+        const CAT_PIG = "Ferme Porcine", CAT_POULTRY = "Ferme Avicole", CAT_ORCHARD = "Arboriculture", CAT_FEED = "Provenderie";
+        function productStatus(p) {
+            const cat = normalizeCategory(p.category);
+            const n = String(p.nom || '').toLowerCase();
+            if (cat === CAT_PIG) return 'active';
+            if (cat === CAT_POULTRY) return (/(chair|broiler)/.test(n) && !/(poussin|\bchicks?\b|œuf|oeuf|egg)/.test(n)) ? 'active' : 'project';
+            if (cat === CAT_FEED) return 'active';
+            if (cat === CAT_ORCHARD) return (/(papay|citron|lemon)/.test(n) && !/(plant|seedling|panier|basket)/.test(n)) ? 'active' : 'project';
+            return 'project';
+        }
+        function statusRank(p) {
+            if (productStatus(p) !== 'active') return 9;
+            const cat = normalizeCategory(p.category);
+            return cat === CAT_PIG ? 0 : cat === CAT_POULTRY ? 1 : cat === CAT_FEED ? 2 : 3;
+        }
+        function withPigProducts(list) {
+            const hasPigs = list.some(p => normalizeCategory(p.category) === CAT_PIG);
+            const hasRabbit = list.some(p => /(lapin|rabbit)/i.test(p.nom || ''));
+            const extra = PIG_PRODUCTS.filter(p => normalizeCategory(p.category) === CAT_PIG ? !hasPigs : !hasRabbit);
+            return extra.map(p => ({ ...p })).concat(list);
+        }
+function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_ICONS[normalizeCategory(p.category)] || CATEGORY_ICONS['default']; }
+        let allProducts = [];
         let cart = [];
 
         // Fetch products — affiche le catalogue intégré immédiatement, met à jour depuis Google Sheets en arrière-plan
@@ -1268,7 +1331,7 @@ let allProducts = [];
                 const sheetProducts = await loadProductsFromGoogleSheet();
                 if (sheetProducts && sheetProducts.length) {
                     allProducts = sortProducts(
-                        sheetProducts
+                        withPigProducts(sheetProducts)
                             .filter(p => p && p.nom)
                             .map(p => ({ ...p, category: normalizeCategory(p.category) }))
                             .filter(p => p.category)
@@ -1503,12 +1566,10 @@ let allProducts = [];
                     <div class="product-image ${product.image ? 'has-image' : ''}">
                         ${product.image 
                             ? `<img src="${product.image}" alt="${product.nom}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                               <span class="fallback-icon" style="display:none;">${product.icon}</span>`
-                            : `<span>${product.icon}</span>`
+                               <span class="fallback-icon" style="display:none;">${iconFor(product)}</span>`
+                            : `<span>${iconFor(product)}</span>`
                         }
-                        <span class="product-badge ${product.disponible ? 'badge-stock' : 'badge-rupture'}">
-                            ${product.disponible ? 'En stock' : 'Rupture'}
-                        </span>
+                        <span class="product-badge ${productStatus(product) === 'project' ? 'badge-project' : (product.disponible ? 'badge-stock' : 'badge-rupture')}">${productStatus(product) === 'project' ? 'En projet' : (product.disponible ? 'En stock' : 'Rupture')}</span>
                     </div>
                     <div class="product-content">
                         <div class="product-category">${product.category}</div>
@@ -1516,14 +1577,9 @@ let allProducts = [];
                         <p class="product-description">${product.description}</p>
                         <div class="product-footer">
                             <div class="product-price">
-                                ${product.prix > 0 ? formatPrice(product.prix) : 'Sur devis'}
-                                ${product.unite ? `<span class="product-unit">/${product.unite}</span>` : ''}
+                                ${productStatus(product) === 'project' ? '<span class="product-unit">Prix à venir</span>' : (product.prix > 0 ? formatPrice(product.prix) : 'Sur devis') + (product.unite ? `<span class="product-unit">/${product.unite}</span>` : '')}
                             </div>
-                            <button class="btn-order ${!product.disponible ? 'disabled' : ''}" 
-                                    onclick="addToCart('${product.id}')" 
-                                    ${!product.disponible ? 'disabled' : ''}>
-                                🛒 Ajouter
-                            </button>
+                            ${productStatus(product) === 'project' ? '<button class="btn-order btn-soon" disabled>Bientôt disponible</button>' : `<button class="btn-order ${!product.disponible ? 'disabled' : ''}" onclick="addToCart('${product.id}')" ${!product.disponible ? 'disabled' : ''}>🛒 Ajouter</button>`}
                         </div>
                     </div>
                 </div>
@@ -1537,7 +1593,7 @@ let allProducts = [];
 
         // Sort products alphabetically by name
         function sortProducts(products) {
-            return products.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+            return products.sort((a, b) => (statusRank(a) - statusRank(b)) || a.nom.localeCompare(b.nom, 'fr'));
         }
 
         // Filter products by category
@@ -1560,7 +1616,7 @@ let allProducts = [];
         // Cart functions
         function addToCart(productId) {
             const product = allProducts.find(p => p.id === productId);
-            if (!product) return;
+            if (!product || productStatus(product) === 'project') return;
             
             const existingItem = cart.find(item => item.id === productId);
             if (existingItem) {
@@ -1608,10 +1664,10 @@ let allProducts = [];
             } else {
                 cartItems.innerHTML = cart.map(item => `
                     <div class="cart-item">
-                        <div class="cart-item-icon">${item.icon}</div>
+                        <div class="cart-item-icon">${iconFor(item)}</div>
                         <div class="cart-item-details">
                             <div class="cart-item-name">${item.nom}</div>
-                            <div class="cart-item-price">${formatPrice(item.prix)} × ${item.qty}</div>
+                            <div class="cart-item-price">${item.prix > 0 ? formatPrice(item.prix) : 'Sur devis'} × ${item.qty}</div>
                         </div>
                         <div class="cart-item-qty">
                             <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
@@ -1652,7 +1708,7 @@ let allProducts = [];
             message += `📋 *Détails:*\n`;
             
             cart.forEach(item => {
-                message += `• ${item.nom} × ${item.qty} = ${formatPrice(item.prix * item.qty)}\n`;
+                message += `• ${item.nom} × ${item.qty} = ${item.prix > 0 ? formatPrice(item.prix * item.qty) : 'Sur devis'}\n`;
             });
             
             message += `\n💰 *Total: ${formatPrice(total)}*\n\n`;

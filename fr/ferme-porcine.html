@@ -763,7 +763,45 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 .socac-social-link:hover{transform:translateY(-2px);background:rgba(255,255,255,.18);}
 @media (max-width:700px){.socac-footer-copy{font-size:17px;}.socac-footer-contact-row{font-size:14px;gap:8px;}.socac-footer-contact::after{display:none;}.socac-footer-contact{width:100%;justify-content:center;}}
 </style>
-<meta content="Ferme porcine SOCAC à Soa, Yaoundé : élevage porcin structuré, reproducteurs, engraissement, alimentation et suivi sanitaire." name="description"/></head>
+<meta content="Ferme porcine SOCAC à Soa, Yaoundé : élevage porcin structuré, reproducteurs, engraissement, alimentation et suivi sanitaire." name="description"/>
+<style id="socac-status-css">
+.status-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px;line-height:1.4}
+.status-active{background:#2e7d32;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.status-project{background:#F08A1E;color:#fff}
+.activity-card.is-project{opacity:.7;border-style:dashed!important;filter:saturate(.6)}
+.activity-card.is-project:hover{opacity:.95;filter:none}
+.activity-card.is-active{box-shadow:0 0 0 3px rgba(196,163,90,.35)}
+.activities-subhead{grid-column:1/-1;margin:10px 0 0;font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--accent-gold);text-align:left;border-bottom:1px solid rgba(196,163,90,.4);padding-bottom:8px}
+.product-item.is-project{opacity:.55}
+.product-item .soon-tag{display:block;font-size:.68rem;color:#c66a00;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.product-item.is-active{border-color:#2e7d32!important;font-weight:600}
+.division-link .soon-tag{display:block;font-size:.68rem;color:#F08A1E;font-weight:700;text-transform:uppercase;margin-top:6px}
+.project-banner{max-width:1100px;margin:40px auto 0;padding:22px 28px;border-radius:14px;background:#fff7ec;border:2px dashed #F08A1E;display:flex;gap:18px;align-items:flex-start;color:#4a3410}
+.project-banner .pb-icon{font-size:2rem;line-height:1}
+.project-banner h3{margin:0 0 6px;color:#b35f00;font-size:1.25rem}
+.project-banner p{margin:0;line-height:1.6}
+.project-banner a{color:#2D5A27;font-weight:700}
+.sales-focus{padding:70px 0 60px;background:var(--cream,#FAF8F5)}
+.sales-focus .sf-head{text-align:center;max-width:780px;margin:0 auto 36px;padding:0 20px}
+.sales-focus .sf-kicker{display:inline-block;background:#2e7d32;color:#fff;border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.sales-focus h2{font-family:'Playfair Display',serif;color:var(--primary-green,#2D5A27);font-size:2.2rem;margin:0 0 12px}
+.sales-focus .sf-head p{color:#555;font-size:1.05rem;margin:0}
+.sf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;max-width:1200px;margin:0 auto;padding:0 20px}
+.sf-card{background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 8px 28px rgba(45,90,39,.10);border-top:5px solid var(--accent-gold,#C4A35A);display:flex;flex-direction:column}
+.sf-card .sf-icon{font-size:2.6rem;margin-bottom:10px}
+.sf-card h3{font-family:'Playfair Display',serif;color:var(--primary-green,#2D5A27);font-size:1.3rem;margin:0 0 8px}
+.sf-card p{color:#555;font-size:.95rem;line-height:1.6;margin:0 0 18px;flex:1}
+.sf-card .sf-btn{display:inline-block;text-align:center;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px}
+.sf-card .sf-btn:hover{background:#1da851}
+.sf-also{max-width:1160px;margin:26px auto 0;padding:16px 22px;border-radius:12px;background:#eef5ec;color:#2D5A27;text-align:center;font-size:1rem}
+.sf-also a{color:#2D5A27;font-weight:700}
+.product-badge.badge-project{background:#F08A1E;color:#fff}
+.btn-order.btn-soon{background:#ddd!important;color:#777!important;cursor:not-allowed}
+.category-tab .tab-soon{font-size:.65rem;font-weight:700;color:#F08A1E;text-transform:uppercase;margin-left:4px}
+@media(min-width:1101px){.activities-grid{grid-template-columns:repeat(4,1fr)!important}.activities-grid .activity-card{padding:28px 20px}}
+@media(max-width:700px){.sales-focus h2{font-size:1.7rem}.project-banner{margin:30px 16px 0}}
+</style>
+</head>
 <body>
 <nav class="navbar">
 <div class="nav-container">
@@ -818,19 +856,22 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 </div>
 
 <section class="page-hero">
+<span class="status-badge status-active">En activité</span>
 <h1>Ferme Porcine</h1>
-<p>Élevage moderne de porcs avec des pratiques respectueuses du bien-être animal</p>
+<p>Vente de porcs reproducteurs, de verrats et de porcs pour la charcuterie</p>
 <div class="breadcrumb">
 <a href="../fr/index.html">Accueil</a> &gt; <a href="index.html#activites">Nos Activités</a> &gt; Ferme Porcine
         </div>
 </section>
+<section class="sales-focus" id="ventes"><div class="sf-head"><span class="sf-kicker">Disponible maintenant</span><h2>Ce qui est disponible aujourd’hui</h2></div><div class="sf-grid"><div class="sf-card"><div class="sf-icon">🐖</div><h3>Porcs reproducteurs</h3><p>Truies et cochettes sélectionnées pour la reproduction, suivies sur le plan sanitaire.</p><a class="sf-btn" href="https://wa.me/237672142796?text=Bonjour%20SOCAC%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20des%20porcs%20reproducteurs%20%28truies%20/%20cochettes%29.%20Quelle%20est%20la%20disponibilit%C3%A9%20et%20le%20prix%20%3F" target="_blank" rel="noopener noreferrer">💬 Commander sur WhatsApp</a></div><div class="sf-card"><div class="sf-icon">🐗</div><h3>Verrats</h3><p>Verrats sélectionnés pour la saillie et l’amélioration des lignées de votre élevage.</p><a class="sf-btn" href="https://wa.me/237672142796?text=Bonjour%20SOCAC%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20un%20verrat%20reproducteur.%20Quelle%20est%20la%20disponibilit%C3%A9%20et%20le%20prix%20%3F" target="_blank" rel="noopener noreferrer">💬 Commander sur WhatsApp</a></div><div class="sf-card"><div class="sf-icon">🥓</div><h3>Porcs pour charcuterie</h3><p>Porcs charcutiers prêts pour la boucherie et la transformation, environ 100 à 120 kg.</p><a class="sf-btn" href="https://wa.me/237672142796?text=Bonjour%20SOCAC%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20des%20porcs%20pour%20la%20charcuterie.%20Quelle%20est%20la%20disponibilit%C3%A9%20et%20le%20prix%20%3F" target="_blank" rel="noopener noreferrer">💬 Commander sur WhatsApp</a></div></div></section>
+
 <section class="section">
 <div class="container">
 <div class="section-header">
 <h2>Nos Modules</h2>
 <p>Nos modules couvrent les principales étapes de la chaîne porcine afin de mieux encadrer la production et la qualité.</p>
 <div class="section-divider"></div>
-</div><div class="note-box"><p>La ferme porcine de SOCAC s’inscrit dans une logique d’élevage moderne, responsable et orientée performance. Nous développons une production porcine structurée avec suivi sanitaire, alimentation maîtrisée et vision commerciale durable.</p></div><div class="premium-grid"><div class="premium-card"><h3>Ce que nous proposons</h3><p>Porcelets, reproducteurs, porcs en croissance, porcs charcutiers, conseils d’élevage et approvisionnement adapté aux besoins du marché.</p></div><div class="premium-card"><h3>À qui s’adresse cette filière ?</h3><p>Particuliers, commerçants, revendeurs, transformateurs, points de vente et partenaires professionnels.</p></div><div class="premium-card"><h3>Notre engagement</h3><p>Offrir une filière porcine fiable avec de bonnes pratiques d’élevage, un suivi régulier et une relation de confiance avec les clients.</p></div></div><div class="cta-panel"><h3>La force de notre filière porcine</h3><p>SOCAC mise sur la régularité, la santé animale, la nutrition et l’organisation pour fournir une offre porcine crédible et durable.</p><ul class="check-list"><li>Suivi sanitaire sérieux</li><li>Approche d’élevage structurée</li><li>Approvisionnement local fiable</li><li>Contact rapide pour disponibilité</li></ul></div>
+</div><div class="note-box"><p>La ferme porcine de SOCAC s’inscrit dans une logique d’élevage moderne, responsable et orientée performance. Nous développons une production porcine structurée avec suivi sanitaire, alimentation maîtrisée et vision commerciale durable.</p></div><div class="premium-grid"><div class="premium-card"><h3>Ce que nous proposons</h3><p>Porcs reproducteurs (truies et cochettes), verrats sélectionnés et porcs pour la charcuterie. Contactez-nous pour la disponibilité, le poids et le prix.</p></div><div class="premium-card"><h3>À qui s’adresse cette filière ?</h3><p>Particuliers, commerçants, revendeurs, transformateurs, points de vente et partenaires professionnels.</p></div><div class="premium-card"><h3>Notre engagement</h3><p>Offrir une filière porcine fiable avec de bonnes pratiques d’élevage, un suivi régulier et une relation de confiance avec les clients.</p></div></div><div class="cta-panel"><h3>La force de notre filière porcine</h3><p>SOCAC mise sur la régularité, la santé animale, la nutrition et l’organisation pour fournir une offre porcine crédible et durable.</p><ul class="check-list"><li>Suivi sanitaire sérieux</li><li>Approche d’élevage structurée</li><li>Approvisionnement local fiable</li><li>Contact rapide pour disponibilité</li></ul></div>
 <div class="submodules-grid">
 <div class="submodule-card">
 <div class="submodule-icon">🐖</div>
@@ -864,7 +905,7 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 </div></div>
 <div class="products-section">
 <h3>🐷 Nos Produits &amp; Services</h3>
-<div class="products-grid"><div class="product-item">Porcelets sevrés (8kg)</div><div class="product-item">Porcs charcutiers (100-120kg)</div><div class="product-item">Truies reproductrices</div><div class="product-item">Verrats sélectionnés</div><div class="product-item">Viande fraîche (carcasse)</div><div class="product-item">Découpes (côtes, jambon)</div><div class="product-item">Abats comestibles</div><div class="product-item">Fumier composté</div></div>
+<div class="products-grid"><div class="product-item is-project">Porcelets sevrés (8kg)<span class="soon-tag">Bientôt</span></div><div class="product-item is-active">Porcs pour charcuterie (100-120kg)</div><div class="product-item is-active">Truies reproductrices</div><div class="product-item is-active">Verrats sélectionnés</div><div class="product-item is-project">Viande fraîche (carcasse)<span class="soon-tag">Bientôt</span></div><div class="product-item is-project">Découpes (côtes, jambon)<span class="soon-tag">Bientôt</span></div><div class="product-item is-project">Abats comestibles<span class="soon-tag">Bientôt</span></div><div class="product-item is-project">Fumier composté<span class="soon-tag">Bientôt</span></div></div>
 </div>
 <div class="equipment-section">
 <h3>⚙️ Équipements de Pointe</h3>
@@ -979,7 +1020,7 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 </a>
 <a class="division-link" href="../fr/ferme-piscicole.html">
 <div class="division-link-icon">🐟</div>
-<h4>Ferme Piscicole</h4>
+<h4>Ferme Piscicole</h4><span class="soon-tag">En projet</span>
 </a>
 <a class="division-link" href="../fr/arboriculture.html">
 <div class="division-link-icon">🌳</div>
@@ -987,7 +1028,7 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 </a>
 <a class="division-link" href="../fr/sante-alimentation.html">
 <div class="division-link-icon">🏥</div>
-<h4>Santé &amp; Alimentation</h4>
+<h4>Santé &amp; Alimentation</h4><span class="soon-tag">En projet</span>
 </a></div>
 </div>
 </section>

@@ -19,6 +19,8 @@
   <url><loc>https://www.socac-cameroun.com/en/sante-alimentation.html</loc><priority>0.8</priority></url>
   <url><loc>https://www.socac-cameroun.com/fr/phytosanitaire.html</loc><priority>0.8</priority></url>
   <url><loc>https://www.socac-cameroun.com/en/phytosanitary.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.socac-cameroun.com/fr/reseaux-sociaux.html</loc><priority>0.6</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.socac-cameroun.com/en/social-hub.html</loc><priority>0.6</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://www.socac-cameroun.com/fr/legal.html</loc><priority>0.5</priority></url>
   <url><loc>https://www.socac-cameroun.com/en/legal.html</loc><priority>0.5</priority></url>
 </urlset>

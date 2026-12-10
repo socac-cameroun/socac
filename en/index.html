@@ -2264,6 +2264,19 @@
 @media(min-width:1101px){.activities-grid{grid-template-columns:repeat(4,1fr)!important}.activities-grid .activity-card{padding:28px 20px}}
 @media(max-width:700px){.sales-focus h2{font-size:1.7rem}.project-banner{margin:30px 16px 0}}
 </style>
+<style id="socac-nav-fit">
+@media (min-width:769px) and (max-width:1280px){
+  .nav-links{gap:clamp(12px,1.9vw,30px)!important}
+  .nav-links a{font-size:clamp(.74rem,1.15vw,.92rem)!important;letter-spacing:.04em!important;white-space:nowrap}
+  .logo-text{font-size:clamp(1.6rem,3.2vw,2.6rem)!important;letter-spacing:2px!important}
+}
+@media (min-width:769px) and (max-width:1000px){
+  .nav-links{position:fixed;top:108px;left:0;right:0;background:white;flex-direction:column;padding:30px;gap:20px!important;transform:translateY(-150%);transition:transform .3s ease;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+  .nav-links.active{transform:translateY(0)}
+  .nav-links a{font-size:.95rem!important}
+  .menu-toggle{display:flex}
+}
+</style>
 </head>
 <body>
 <!-- Navigation -->
@@ -2279,6 +2292,7 @@
 <li><a href="#equipe">Our Team</a></li>
 <li><a href="#ifms">IFMS</a></li>
 <li><a href="../en/catalogue.html">🛒 Shop</a></li>
+<li><a href="../en/social-hub.html">Social</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 <div class="lang-selector">

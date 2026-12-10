@@ -1091,6 +1091,13 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 @media(min-width:1101px){.activities-grid{grid-template-columns:repeat(4,1fr)!important}.activities-grid .activity-card{padding:28px 20px}}
 @media(max-width:700px){.sales-focus h2{font-size:1.7rem}.project-banner{margin:30px 16px 0}}
 </style>
+<style id="socac-nav-fit">
+@media (min-width:769px) and (max-width:1280px){
+  .nav-links{gap:clamp(12px,1.9vw,30px)!important}
+  .nav-links a{font-size:clamp(.74rem,1.15vw,.92rem)!important;letter-spacing:.04em!important;white-space:nowrap}
+  .logo-text{font-size:clamp(1.6rem,3.2vw,2.6rem)!important;letter-spacing:2px!important}
+}
+</style>
 </head>
 <body>
 <nav class="navbar">
@@ -1104,6 +1111,7 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 <li><a href="index.html#apropos">À Propos</a></li>
 <li><a href="index.html#activites">Nos Activités</a></li>
 <li><a class="active" href="../fr/catalogue.html">Catalogue</a></li>
+<li><a href="../fr/reseaux-sociaux.html">Réseaux</a></li>
 <li><a href="index.html#contact">Contact</a></li>
 </ul>
 <div class="lang-selector">
@@ -1263,6 +1271,7 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 </div>
 </div>
 </footer>
+<script src="../prices-data.js"></script>
 <script>
         // Google Sheets Configuration
         const SHEET_ID = '1DXIaKg5y0GtNOmi3PjWr-8-PnqQu9-k7'; // ID Google Sheet SOCAC
@@ -1307,16 +1316,44 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
             return extra.map(p => ({ ...p })).concat(list);
         }
 function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_ICONS[normalizeCategory(p.category)] || CATEGORY_ICONS['default']; }
+        
+        // ── Prix : fichier prices-data.js (généré par sync_prices_from_private_sheet.py) ──
+        function driveImageUrl(url) {
+            url = String(url || '');
+            if (!url.includes('drive.google.com')) return url;
+            const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+            return m ? `https://lh3.googleusercontent.com/d/${m[1]}` : url;
+        }
+        function loadProductsFromPriceFile() {
+            const src = Array.isArray(window.SOCAC_PRICES) ? window.SOCAC_PRICES : [];
+            return src.map((p, i) => {
+                const nom = String(p.nom || p.name || '').trim();
+                const description = String(p.description || '').trim();
+                const unite = String(p.unite || p.unit || '').trim();
+                const dispo = String(p.disponible === undefined ? 'oui' : p.disponible).toLowerCase();
+                return {
+                    id: String(p.id || `prix-${i + 1}`),
+                    nom: nom,
+                    description: description,
+                    prix: Number(String(p.prix || 0).replace(/[^\d]/g, '')) || 0,
+                    unite: unite,
+                    disponible: !['non', 'no', 'false', '0'].includes(dispo),
+                    category: p.category || '',
+                    image: driveImageUrl(p.image)
+                };
+            }).filter(p => p.nom);
+        }
         let allProducts = [];
         let cart = [];
 
         // Fetch products — affiche le catalogue intégré immédiatement, met à jour depuis Google Sheets en arrière-plan
         async function fetchProducts() {
             const loadingState = document.getElementById('loadingState');
-
-            // ── Étape 1 : afficher les produits intégrés instantanément ──────────
+            const priceProducts = loadProductsFromPriceFile();
+            const source = priceProducts.length ? priceProducts : [...FALLBACK_PRODUCTS];
+            if (!priceProducts.length) console.info('prices-data.js unavailable, embedded catalogue displayed.');
             allProducts = sortProducts(
-                [...FALLBACK_PRODUCTS]
+                withPigProducts(source)
                     .filter(p => p && p.nom)
                     .map(p => ({ ...p, category: normalizeCategory(p.category) }))
                     .filter(p => p.category)
@@ -1325,24 +1362,6 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
             updateCategoryTabs();
             const firstTab = document.querySelector('.category-tab[data-category="all"]');
             if (firstTab) firstTab.click();
-
-            // ── Étape 2 : essayer Google Sheets silencieusement et rafraîchir si disponible ──
-            try {
-                const sheetProducts = await loadProductsFromGoogleSheet();
-                if (sheetProducts && sheetProducts.length) {
-                    allProducts = sortProducts(
-                        withPigProducts(sheetProducts)
-                            .filter(p => p && p.nom)
-                            .map(p => ({ ...p, category: normalizeCategory(p.category) }))
-                            .filter(p => p.category)
-                    );
-                    updateCategoryTabs();
-                    const activeTab = document.querySelector('.category-tab.active');
-                    if (activeTab) activeTab.click();
-                }
-            } catch (error) {
-                console.info('Google Sheets indisponible, catalogue intégré affiché.', error.message);
-            }
         }
 
         function loadProductsFromGoogleSheet() {

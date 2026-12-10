@@ -16,11 +16,13 @@ Comment mettre les prix a jour
    python sync_prices_from_private_sheet.py --credentials service-account.json
 
 6. Le script met a jour `prices.json`.
-7. Republie simplement le site avec le nouveau `prices.json`.
+7. Republie le site avec les nouveaux `prices.json` et `prices-data.js`.
 
 Important
 ---------
 - Le site n'interroge plus Google Drive directement.
-- Les prix affiches viennent de `prices.json`.
+- Les prix affiches viennent de `prices-data.js` (genere en meme temps que `prices.json` par le script).
+- Les porcs et l'aliment lapin s'ajoutent automatiquement s'ils ne sont pas dans le fichier.
+- Si `prices-data.js` est absent, le catalogue affiche sa liste integree.
 - Pour voir les nouveaux prix en ligne, il faut redeployer/upload ce fichier apres chaque sync.
 - Les catalogues FR et EN utilisent tous les deux le meme `prices.json`.

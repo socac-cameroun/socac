@@ -1158,13 +1158,13 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 
 <section class="page-hero">
 <h1>Catalog &amp; Shop</h1>
-<p>Discover our products, indicative prices, and business categories. Order directly through WhatsApp to confirm availability, request a quote, or place a bulk order.</p>
+<p>Discover our products and business categories. Order directly through WhatsApp to confirm availability, request a quote, or place a bulk order.</p>
 <div class="breadcrumb">
 <a href="../en/index.html">Home</a> / <span>Catalog</span>
 </div>
 </section>
 <section class="section">
-<div class="container"><div class="note-box"><p><strong>On sale today:</strong> breeding pigs, boars, pigs for pork processing, broiler chickens, Nourix feed (poultry, pigs, rabbits, fish, all stages), papayas and lemons. Nourix feed is sold on request, as its price follows market prices for raw ingredients. Products marked “Coming soon” are not available yet. Prices shown are indicative and may change with availability, season and order volume.</p></div><div class="premium-grid"><div class="premium-card"><h3>How to order?</h3><p>Browse products, choose a category, add items to your cart, then send your request through WhatsApp for quick confirmation.</p></div><div class="premium-card"><h3>Who is it for?</h3><p>The SOCAC catalog is designed for households, traders, resellers, restaurants, distributors, and professional partners.</p></div><div class="premium-card"><h3>Partnerships &amp; bulk orders</h3><p>For wholesale purchases, distribution, or recurring needs, contact us directly so we can support you with a tailored response.</p></div></div><div class="cta-panel"><h3>A catalog designed for fast, practical sales</h3><p>Our goal is to keep browsing simple while making action easy: visible pricing, clear categories, confirmed availability, and fast ordering through WhatsApp.</p><ul class="check-list"><li>Readable pricing</li><li>Clear categories</li><li>Fast availability check</li><li>Ordering and follow-up via WhatsApp</li></ul></div>
+<div class="container"><div class="note-box"><p><strong>On sale today:</strong> breeding pigs, boars, pigs for pork processing, broiler chickens, Nourix feed (poultry, pigs, rabbits, fish, all stages), papayas and lemons. Products marked “Coming soon” are not available yet. All our products are sold on request: our prices follow the market (raw materials, season, volume). Contact us on WhatsApp for today’s price.</p></div><div class="premium-grid"><div class="premium-card"><h3>How to order?</h3><p>Browse products, choose a category, add items to your cart, then send your request through WhatsApp for quick confirmation.</p></div><div class="premium-card"><h3>Who is it for?</h3><p>The SOCAC catalog is designed for households, traders, resellers, restaurants, distributors, and professional partners.</p></div><div class="premium-card"><h3>Partnerships &amp; bulk orders</h3><p>For wholesale purchases, distribution, or recurring needs, contact us directly so we can support you with a tailored response.</p></div></div><div class="cta-panel"><h3>A catalog designed for fast, practical sales</h3><p>Our goal is to keep browsing simple while making action easy: today’s prices on request, clear categories, confirmed availability, and fast ordering through WhatsApp.</p><ul class="check-list"><li>Today’s price on request</li><li>Clear categories</li><li>Fast availability check</li><li>Ordering and follow-up via WhatsApp</li></ul></div>
 <div class="info-banner">
 <div class="info-banner-icon">💡</div>
 <div class="info-banner-text">
@@ -1366,8 +1366,8 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 withPigProducts(source)
                     .filter(p => p && p.nom)
                     .map(p => ({ ...p, category: normalizeCategory(p.category) }))
-                    // Aliments : prix variables (matières premières) → sur devis
-                    .map(p => (p.category === CAT_FEED ? { ...p, prix: 0 } : p))
+                    // Tous les prix sur devis : ils suivent les prix du marché
+                    .map(p => ({ ...p, prix: 0 }))
                     .filter(p => p.category)
             );
             loadingState.style.display = 'none';
@@ -1671,7 +1671,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
             const totalPrice = cart.reduce((sum, item) => sum + (item.prix * item.qty), 0);
             
             cartCount.textContent = totalItems;
-            cartTotal.textContent = formatPrice(totalPrice);
+            cartTotal.textContent = totalPrice > 0 ? formatPrice(totalPrice) : 'Price on request';
             
             if (cart.length === 0) {
                 cartItems.innerHTML = '<p style="text-align: center; color: var(--gray);">Your cart is empty</p>';
@@ -1726,7 +1726,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 message += `• ${item.nom} × ${item.qty} = ${item.prix > 0 ? formatPrice(item.prix * item.qty) : 'Price on request'}\n`;
             });
             
-            message += `\n💰 *Total: ${formatPrice(total)}*\n\n`;
+            message += `\n💰 *Total: ${total > 0 ? formatPrice(total) : 'on request (SOCAC will confirm today’s price)'}*\n\n`;
             
             if (method === 'whatsapp') {
                 message += `💳 *Payment method:* To be agreed\n`;
@@ -1739,7 +1739,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 message += `💳 *Payment method:* Orange Money\n`;
                 message += `📱 *SOCAC Orange Money number:* ${ORANGE_MONEY_NUMBER}\n\n`;
                 message += `⚠️ *Instructions:*\n`;
-                message += `1. Send ${formatPrice(total)} to ${ORANGE_MONEY_NUMBER}\n`;
+                message += `${total > 0 ? `1. Send ${formatPrice(total)} to ${ORANGE_MONEY_NUMBER}` : `1. Wait for SOCAC to confirm the price, then send the amount to ${ORANGE_MONEY_NUMBER}`}\n`;
                 message += `2. Send the confirmation screenshot\n`;
                 message += `3. Specify your delivery address\n\n`;
                 message += `📍 Delivery address: [To be completed]\n`;
@@ -1751,7 +1751,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 message += `💳 *Payment method:* MTN Mobile Money\n`;
                 message += `📱 *SOCAC MoMo number:* ${MOMO_NUMBER}\n\n`;
                 message += `⚠️ *Instructions:*\n`;
-                message += `1. Send ${formatPrice(total)} to ${MOMO_NUMBER}\n`;
+                message += `${total > 0 ? `1. Send ${formatPrice(total)} to ${MOMO_NUMBER}` : `1. Wait for SOCAC to confirm the price, then send the amount to ${MOMO_NUMBER}`}\n`;
                 message += `2. Send the confirmation screenshot\n`;
                 message += `3. Specify your delivery address\n\n`;
                 message += `📍 Delivery address: [To be completed]\n`;

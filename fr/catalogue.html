@@ -1158,13 +1158,13 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 
 <section class="page-hero">
 <h1>Catalogue &amp; Boutique</h1>
-<p>Découvrez nos produits, nos prix indicatifs et nos catégories d’activité. Commandez directement via WhatsApp pour vérifier la disponibilité, demander un devis ou passer une commande en volume.</p>
+<p>Découvrez nos produits et nos catégories d’activité. Commandez directement via WhatsApp pour vérifier la disponibilité, demander un devis ou passer une commande en volume.</p>
 <div class="breadcrumb">
 <a href="../fr/index.html">Accueil</a> / <span>Catalogue</span>
 </div>
 </section>
 <section class="section">
-<div class="container"><div class="note-box"><p><strong>En vente aujourd’hui :</strong> porcs reproducteurs, verrats, porcs pour charcuterie, poulets de chair, aliments Nourix (volailles, porcs, lapins, poissons, tous stades), papayes et citrons. Les aliments Nourix sont vendus sur devis : leur prix suit celui des matières premières sur le marché. Les produits marqués « En projet » ne sont pas encore disponibles. Les prix affichés sont indicatifs et peuvent évoluer selon la disponibilité, la saison et le volume commandé.</p></div><div class="premium-grid"><div class="premium-card"><h3>Comment commander ?</h3><p>Parcourez les produits, choisissez votre catégorie, ajoutez vos articles, puis envoyez votre demande via WhatsApp pour confirmation rapide.</p></div><div class="premium-card"><h3>Pour qui ?</h3><p>Le catalogue SOCAC est conçu pour les ménages, commerçants, revendeurs, restaurants, distributeurs et partenaires professionnels.</p></div><div class="premium-card"><h3>Partenariat &amp; gros volumes</h3><p>Pour les achats en gros, la distribution ou les besoins récurrents, contactez-nous directement afin d’obtenir une prise en charge personnalisée.</p></div></div><div class="cta-panel"><h3>Un catalogue pensé pour vendre vite et bien</h3><p>Notre objectif est de rendre la consultation simple tout en facilitant le passage à l’action : prix visibles, catégories claires, disponibilité à confirmer et commande rapide via WhatsApp.</p><ul class="check-list"><li>Prix lisibles</li><li>Catégories claires</li><li>Demande de disponibilité rapide</li><li>Commande et suivi via WhatsApp</li></ul></div>
+<div class="container"><div class="note-box"><p><strong>En vente aujourd’hui :</strong> porcs reproducteurs, verrats, porcs pour charcuterie, poulets de chair, aliments Nourix (volailles, porcs, lapins, poissons, tous stades), papayes et citrons. Les produits marqués « En projet » ne sont pas encore disponibles. Tous nos produits sont vendus sur devis : nos prix suivent ceux du marché (matières premières, saison, volume). Contactez-nous sur WhatsApp pour connaître le prix du jour.</p></div><div class="premium-grid"><div class="premium-card"><h3>Comment commander ?</h3><p>Parcourez les produits, choisissez votre catégorie, ajoutez vos articles, puis envoyez votre demande via WhatsApp pour confirmation rapide.</p></div><div class="premium-card"><h3>Pour qui ?</h3><p>Le catalogue SOCAC est conçu pour les ménages, commerçants, revendeurs, restaurants, distributeurs et partenaires professionnels.</p></div><div class="premium-card"><h3>Partenariat &amp; gros volumes</h3><p>Pour les achats en gros, la distribution ou les besoins récurrents, contactez-nous directement afin d’obtenir une prise en charge personnalisée.</p></div></div><div class="cta-panel"><h3>Un catalogue pensé pour vendre vite et bien</h3><p>Notre objectif est de rendre la consultation simple tout en facilitant le passage à l’action : prix du jour sur devis, catégories claires, disponibilité à confirmer et commande rapide via WhatsApp.</p><ul class="check-list"><li>Prix du jour sur demande</li><li>Catégories claires</li><li>Demande de disponibilité rapide</li><li>Commande et suivi via WhatsApp</li></ul></div>
 <div class="info-banner">
 <div class="info-banner-icon">💡</div>
 <div class="info-banner-text">
@@ -1356,8 +1356,8 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 withPigProducts(source)
                     .filter(p => p && p.nom)
                     .map(p => ({ ...p, category: normalizeCategory(p.category) }))
-                    // Aliments : prix variables (matières premières) → sur devis
-                    .map(p => (p.category === CAT_FEED ? { ...p, prix: 0 } : p))
+                    // Tous les prix sur devis : ils suivent les prix du marché
+                    .map(p => ({ ...p, prix: 0 }))
                     .filter(p => p.category)
             );
             loadingState.style.display = 'none';
@@ -1677,7 +1677,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
             const totalPrice = cart.reduce((sum, item) => sum + (item.prix * item.qty), 0);
             
             cartCount.textContent = totalItems;
-            cartTotal.textContent = formatPrice(totalPrice);
+            cartTotal.textContent = totalPrice > 0 ? formatPrice(totalPrice) : 'Sur devis';
             
             if (cart.length === 0) {
                 cartItems.innerHTML = '<p style="text-align: center; color: var(--gray);">Votre panier est vide</p>';
@@ -1732,7 +1732,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 message += `• ${item.nom} × ${item.qty} = ${item.prix > 0 ? formatPrice(item.prix * item.qty) : 'Sur devis'}\n`;
             });
             
-            message += `\n💰 *Total: ${formatPrice(total)}*\n\n`;
+            message += `\n💰 *Total: ${total > 0 ? formatPrice(total) : 'sur devis (SOCAC vous confirme le prix du jour)'}*\n\n`;
             
             if (method === 'whatsapp') {
                 message += `💳 *Mode de paiement:* À convenir\n`;
@@ -1745,7 +1745,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 message += `💳 *Mode de paiement:* Orange Money\n`;
                 message += `📱 *Numéro OM SOCAC:* ${ORANGE_MONEY_NUMBER}\n\n`;
                 message += `⚠️ *Instructions:*\n`;
-                message += `1. Envoyez ${formatPrice(total)} au ${ORANGE_MONEY_NUMBER}\n`;
+                message += `${total > 0 ? `1. Envoyez ${formatPrice(total)} au ${ORANGE_MONEY_NUMBER}` : `1. Attendez le prix confirmé par SOCAC, puis envoyez le montant au ${ORANGE_MONEY_NUMBER}`}\n`;
                 message += `2. Envoyez la capture d'écran de confirmation\n`;
                 message += `3. Précisez votre adresse de livraison\n\n`;
                 message += `📍 Adresse de livraison: [À compléter]\n`;
@@ -1757,7 +1757,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 message += `💳 *Mode de paiement:* MTN Mobile Money\n`;
                 message += `📱 *Numéro MoMo SOCAC:* ${MOMO_NUMBER}\n\n`;
                 message += `⚠️ *Instructions:*\n`;
-                message += `1. Envoyez ${formatPrice(total)} au ${MOMO_NUMBER}\n`;
+                message += `${total > 0 ? `1. Envoyez ${formatPrice(total)} au ${MOMO_NUMBER}` : `1. Attendez le prix confirmé par SOCAC, puis envoyez le montant au ${MOMO_NUMBER}`}\n`;
                 message += `2. Envoyez la capture d'écran de confirmation\n`;
                 message += `3. Précisez votre adresse de livraison\n\n`;
                 message += `📍 Adresse de livraison: [À compléter]\n`;

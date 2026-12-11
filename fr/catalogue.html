@@ -1164,7 +1164,7 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 </div>
 </section>
 <section class="section">
-<div class="container"><div class="note-box"><p><strong>En vente aujourd’hui :</strong> porcs reproducteurs, verrats, porcs pour charcuterie, poulets de chair, aliments Nourix (volailles, porcs, lapins, poissons, tous stades), papayes et citrons. Les produits marqués « En projet » ne sont pas encore disponibles. Les prix affichés sont indicatifs et peuvent évoluer selon la disponibilité, la saison et le volume commandé.</p></div><div class="premium-grid"><div class="premium-card"><h3>Comment commander ?</h3><p>Parcourez les produits, choisissez votre catégorie, ajoutez vos articles, puis envoyez votre demande via WhatsApp pour confirmation rapide.</p></div><div class="premium-card"><h3>Pour qui ?</h3><p>Le catalogue SOCAC est conçu pour les ménages, commerçants, revendeurs, restaurants, distributeurs et partenaires professionnels.</p></div><div class="premium-card"><h3>Partenariat &amp; gros volumes</h3><p>Pour les achats en gros, la distribution ou les besoins récurrents, contactez-nous directement afin d’obtenir une prise en charge personnalisée.</p></div></div><div class="cta-panel"><h3>Un catalogue pensé pour vendre vite et bien</h3><p>Notre objectif est de rendre la consultation simple tout en facilitant le passage à l’action : prix visibles, catégories claires, disponibilité à confirmer et commande rapide via WhatsApp.</p><ul class="check-list"><li>Prix lisibles</li><li>Catégories claires</li><li>Demande de disponibilité rapide</li><li>Commande et suivi via WhatsApp</li></ul></div>
+<div class="container"><div class="note-box"><p><strong>En vente aujourd’hui :</strong> porcs reproducteurs, verrats, porcs pour charcuterie, poulets de chair, aliments Nourix (volailles, porcs, lapins, poissons, tous stades), papayes et citrons. Les aliments Nourix sont vendus sur devis : leur prix suit celui des matières premières sur le marché. Les produits marqués « En projet » ne sont pas encore disponibles. Les prix affichés sont indicatifs et peuvent évoluer selon la disponibilité, la saison et le volume commandé.</p></div><div class="premium-grid"><div class="premium-card"><h3>Comment commander ?</h3><p>Parcourez les produits, choisissez votre catégorie, ajoutez vos articles, puis envoyez votre demande via WhatsApp pour confirmation rapide.</p></div><div class="premium-card"><h3>Pour qui ?</h3><p>Le catalogue SOCAC est conçu pour les ménages, commerçants, revendeurs, restaurants, distributeurs et partenaires professionnels.</p></div><div class="premium-card"><h3>Partenariat &amp; gros volumes</h3><p>Pour les achats en gros, la distribution ou les besoins récurrents, contactez-nous directement afin d’obtenir une prise en charge personnalisée.</p></div></div><div class="cta-panel"><h3>Un catalogue pensé pour vendre vite et bien</h3><p>Notre objectif est de rendre la consultation simple tout en facilitant le passage à l’action : prix visibles, catégories claires, disponibilité à confirmer et commande rapide via WhatsApp.</p><ul class="check-list"><li>Prix lisibles</li><li>Catégories claires</li><li>Demande de disponibilité rapide</li><li>Commande et suivi via WhatsApp</li></ul></div>
 <div class="info-banner">
 <div class="info-banner-icon">💡</div>
 <div class="info-banner-text">
@@ -1356,6 +1356,8 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 withPigProducts(source)
                     .filter(p => p && p.nom)
                     .map(p => ({ ...p, category: normalizeCategory(p.category) }))
+                    // Aliments : prix variables (matières premières) → sur devis
+                    .map(p => (p.category === CAT_FEED ? { ...p, prix: 0 } : p))
                     .filter(p => p.category)
             );
             loadingState.style.display = 'none';
@@ -1596,7 +1598,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                         <p class="product-description">${product.description}</p>
                         <div class="product-footer">
                             <div class="product-price">
-                                ${productStatus(product) === 'project' ? '<span class="product-unit">Prix à venir</span>' : (product.prix > 0 ? formatPrice(product.prix) : 'Sur devis') + (product.unite ? `<span class="product-unit">/${product.unite}</span>` : '')}
+                                ${productStatus(product) === 'project' ? '<span class="product-unit">Prix à venir</span>' : (product.prix > 0 ? formatPrice(product.prix) : 'Sur devis') + (product.unite ? `<span class="product-unit">${product.prix > 0 ? '/' : ' · '}${product.unite}</span>` : '')}
                             </div>
                             ${productStatus(product) === 'project' ? '<button class="btn-order btn-soon" disabled>Bientôt disponible</button>' : `<button class="btn-order ${!product.disponible ? 'disabled' : ''}" onclick="addToCart('${product.id}')" ${!product.disponible ? 'disabled' : ''}>🛒 Ajouter</button>`}
                         </div>

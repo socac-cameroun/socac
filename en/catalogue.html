@@ -1164,7 +1164,7 @@ body { font-family: 'Source Sans 3', sans-serif; background-color: var(--page-bg
 </div>
 </section>
 <section class="section">
-<div class="container"><div class="note-box"><p><strong>On sale today:</strong> breeding pigs, boars, pigs for pork processing, broiler chickens, Nourix feed (poultry, pigs, rabbits, fish, all stages), papayas and lemons. Products marked “Coming soon” are not available yet. Prices shown are indicative and may change with availability, season and order volume.</p></div><div class="premium-grid"><div class="premium-card"><h3>How to order?</h3><p>Browse products, choose a category, add items to your cart, then send your request through WhatsApp for quick confirmation.</p></div><div class="premium-card"><h3>Who is it for?</h3><p>The SOCAC catalog is designed for households, traders, resellers, restaurants, distributors, and professional partners.</p></div><div class="premium-card"><h3>Partnerships &amp; bulk orders</h3><p>For wholesale purchases, distribution, or recurring needs, contact us directly so we can support you with a tailored response.</p></div></div><div class="cta-panel"><h3>A catalog designed for fast, practical sales</h3><p>Our goal is to keep browsing simple while making action easy: visible pricing, clear categories, confirmed availability, and fast ordering through WhatsApp.</p><ul class="check-list"><li>Readable pricing</li><li>Clear categories</li><li>Fast availability check</li><li>Ordering and follow-up via WhatsApp</li></ul></div>
+<div class="container"><div class="note-box"><p><strong>On sale today:</strong> breeding pigs, boars, pigs for pork processing, broiler chickens, Nourix feed (poultry, pigs, rabbits, fish, all stages), papayas and lemons. Nourix feed is sold on request, as its price follows market prices for raw ingredients. Products marked “Coming soon” are not available yet. Prices shown are indicative and may change with availability, season and order volume.</p></div><div class="premium-grid"><div class="premium-card"><h3>How to order?</h3><p>Browse products, choose a category, add items to your cart, then send your request through WhatsApp for quick confirmation.</p></div><div class="premium-card"><h3>Who is it for?</h3><p>The SOCAC catalog is designed for households, traders, resellers, restaurants, distributors, and professional partners.</p></div><div class="premium-card"><h3>Partnerships &amp; bulk orders</h3><p>For wholesale purchases, distribution, or recurring needs, contact us directly so we can support you with a tailored response.</p></div></div><div class="cta-panel"><h3>A catalog designed for fast, practical sales</h3><p>Our goal is to keep browsing simple while making action easy: visible pricing, clear categories, confirmed availability, and fast ordering through WhatsApp.</p><ul class="check-list"><li>Readable pricing</li><li>Clear categories</li><li>Fast availability check</li><li>Ordering and follow-up via WhatsApp</li></ul></div>
 <div class="info-banner">
 <div class="info-banner-icon">💡</div>
 <div class="info-banner-text">
@@ -1366,6 +1366,8 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                 withPigProducts(source)
                     .filter(p => p && p.nom)
                     .map(p => ({ ...p, category: normalizeCategory(p.category) }))
+                    // Aliments : prix variables (matières premières) → sur devis
+                    .map(p => (p.category === CAT_FEED ? { ...p, prix: 0 } : p))
                     .filter(p => p.category)
             );
             loadingState.style.display = 'none';
@@ -1589,7 +1591,7 @@ function iconFor(p) { return p.icon || CATEGORY_ICONS[p.category] || CATEGORY_IC
                         <p class="product-description">${product.description}</p>
                         <div class="product-footer">
                             <div class="product-price">
-                                ${productStatus(product) === 'project' ? '<span class="product-unit">Price to come</span>' : (product.prix > 0 ? formatPrice(product.prix) : 'Price on request') + (product.unite ? `<span class="product-unit">/${product.unite}</span>` : '')}
+                                ${productStatus(product) === 'project' ? '<span class="product-unit">Price to come</span>' : (product.prix > 0 ? formatPrice(product.prix) : 'Price on request') + (product.unite ? `<span class="product-unit">${product.prix > 0 ? '/' : ' · '}${product.unite}</span>` : '')}
                             </div>
                             ${productStatus(product) === 'project' ? '<button class="btn-order btn-soon" disabled>Not yet available</button>' : `<button class="btn-order ${!product.disponible ? 'disabled' : ''}" onclick="addToCart('${product.id}')" ${!product.disponible ? 'disabled' : ''}>🛒 Add</button>`}
                         </div>
